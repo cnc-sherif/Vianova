@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ViaNova Journeys - Seamless Travel Solutions</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+
+            --primary-teal: #0d9488;
+
+            --secondary-green: #065f46;
+
+            --accent-gold: #d97706;
+
+        }
+
+       
+
+        body {
+
+            font-family: 'Poppins', sans-serif;
+
+        }
+
+       
+
+        h1, h2, h3, h4 {
+
+            font-weight: 700; /* Bold weight for headings */
+
+        }
+
+       
+
+        .heading-font {
+
+            font-family: 'MuseoModerno', sans-serif;
+
+        }
+
+       
+
+        .journey-line {
+
+            position: relative;
+
+        }
+
+       
+
+        .journey-line::after {
+
+            content: '';
+
+            position: absolute;
+
+            bottom: -10px;
+
+            left: 0;
+
+            width: 60px;
+
+            height: 3px;
+
+            background: linear-gradient(90deg, var(--accent-gold), var(--primary-teal));
+
+            border-radius: 3px;
+
+        }
+
+       
+
+        .globe-icon {
+
+            animation: spin 20s linear infinite;
+
+        }
+
+       
+
+        @keyframes spin {
+
+            0% { transform: rotate(0deg); }
+
+            100% { transform: rotate(360deg); }
+
+        }
+
+       
+
+        .flight-path {
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+       
+
+        .flight-path::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: 50%;
+
+            left: -100%;
+
+            width: 200%;
+
+            height: 2px;
+
+            background: repeating-linear-gradient(
+
+                90deg,
+
+                transparent,
+
+                transparent 20px,
+
+                var(--accent-gold) 20px,
+
+                var(--accent-gold) 40px
+
+            );
+
+            transform: translateY(-50%);
+
+            animation: movePath 10s linear infinite;
+
+        }
+
+       
+
+        @keyframes movePath {
+
+            0% { left: -100%; }
+
+            100% { left: 0%; }
+
+        }
+
+       
+
+        .package-card:hover {
+
+            transform: translateY(-10px);
+
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+        }
+
+       
+
+        .testimonial-card {
+
+            position: relative;
+
+        }
+
+       
+
+        .testimonial-card::before {
+
+            content: '"';
+
+            position: absolute;
+
+            top: -20px;
+
+            left: 10px;
+
+            font-size: 80px;
+
+            color: rgba(13, 148, 136, 0.1);
+
+            font-family: serif;
+
+            line-height: 1;
+
+        }
+
+ 
+
+        /* Admin Panel Styles */
+
+        .admin-panel {
+
+            position: fixed;
+
+            bottom: 20px;
+
+            right: 20px;
+
+            z-index: 1000;
+
+        }
+
+ 
+
+        .admin-btn {
+
+            background-color: var(--secondary-green);
+
+            color: white;
+
+            width: 50px;
+
+            height: 50px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            cursor: pointer;
+
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+            transition: all 0.3s ease;
+
+        }
+
+ 
+
+        .admin-btn:hover {
+
+            transform: scale(1.1);
+
+            background-color: var(--primary-teal);
+
+        }
+
+ 
+
+        .admin-panel-content {
+
+            position: absolute;
+
+            bottom: 60px;
+
+            right: 0;
+
+            width: 300px;
+
+            background-color: white;
+
+            border-radius: 8px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+            padding: 20px;
+
+            display: none;
+
+        }
+
+ 
+
+        .admin-panel-content.show {
+
+            display: block;
+
+        }
+
+ 
+
+        .admin-form-group {
+
+            margin-bottom: 15px;
+
+        }
+
+ 
+
+        .admin-form-group label {
+
+            display: block;
+
+            margin-bottom: 5px;
+
+            font-weight: 500;
+
+            color: var(--secondary-green);
+
+        }
+
+ 
+
+        .admin-form-group input,
+
+        .admin-form-group textarea,
+
+        .admin-form-group select {
+
+            width: 100%;
+
+            padding: 8px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 4px;
+
+        }
+
+ 
+
+        .admin-form-actions {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-top: 20px;
+
+        }
+
+ 
+
+        .admin-tabs {
+
+            display: flex;
+
+            border-bottom: 1px solid #ddd;
+
+            margin-bottom: 15px;
+
+        }
+
+ 
+
+        .admin-tab {
+
+            padding: 8px 15px;
+
+            cursor: pointer;
+
+            border-bottom: 2px solid transparent;
+
+        }
+
+ 
+
+        .admin-tab.active {
+
+            border-bottom: 2px solid var(--primary-teal);
+
+            color: var(--primary-teal);
+
+            font-weight: 500;
+
+        }
+
+ 
+
+        .admin-tab-content {
+
+            display: none;
+
+        }
+
+ 
+
+        .admin-tab-content.active {
+
+            display: block;
+
+        }
+
+    </style>
+
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- Admin Panel Button -->
+
+    <div class="admin-panel">
+
+        <div class="admin-btn" id="adminToggle">
+
+            <i class="fas fa-cog"></i>
+
+        </div>
+
+        <div class="admin-panel-content" id="adminPanel">
+
+            <div class="admin-tabs">
+
+                <div class="admin-tab active" data-tab="editContent">Edit Content</div>
+
+                <div class="admin-tab" data-tab="addPackage">Add Package</div>
+
+            </div>
+
+           
+
+            <div class="admin-tab-content active" id="editContentTab">
+
+                <div class="admin-form-group">
+
+                    <label for="editSection">Select Section:</label>
+
+                    <select id="editSection" class="admin-section-select">
+
+                        <option value="heroTitle">Hero Title</option>
+
+                        <option value="heroSubtitle">Hero Subtitle</option>
+
+                        <option value="servicesTitle">Services Title</option>
+
+                        <option value="packagesTitle">Packages Title</option>
+
+                    </select>
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="editContent">Content:</label>
+
+                    <textarea id="editContent" rows="3"></textarea>
+
+                </div>
+
+                <div class="admin-form-actions">
+
+                    <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded" id="cancelEdit">
+
+                        Cancel
+
+                    </button>
+
+                    <button class="bg-teal-600 hover:bg-teal-700 text-white py-2 px-4 rounded" id="saveContent">
+
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </div>
+
+           
+
+            <div class="admin-tab-content" id="addPackageTab">
+
+                <div class="admin-form-group">
+
+                    <label for="packageTitle">Package Title:</label>
+
+                    <input type="text" id="packageTitle" placeholder="e.g., Umrah Visa Processing">
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="packageType">Package Type:</label>
+
+                    <select id="packageType">
+
+                        <option value="hajj">Hajj & Umrah</option>
+
+                        <option value="visa">Visa Processing</option>
+
+                        <option value="tourism">Tourism</option>
+
+                        <option value="ticketing">Airline Ticketing</option>
+
+                    </select>
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="packageDuration">Duration:</label>
+
+                    <input type="text" id="packageDuration" placeholder="e.g., 15 Days">
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="packagePrice">Price:</label>
+
+                    <input type="text" id="packagePrice" placeholder="e.g., $1,299">
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="packageDescription">Description:</label>
+
+                    <textarea id="packageDescription" rows="3" placeholder="Package details..."></textarea>
+
+                </div>
+
+                <div class="admin-form-actions">
+
+                    <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded" id="cancelPackage">
+
+                        Cancel
+
+                    </button>
+
+                    <button class="bg-amber-500 hover:bg-amber-600 text-white py-2 px-4 rounded" id="addPackageBtn">
+
+                        Add Package
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+ 
+
+    <!-- Header/Navigation -->
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center">
+    <!-- الشعار بنفس نسبة الفوتر (حوالي 75% من الحجم الأصلي) -->
+    <img src="1_design-.png" 
+         alt="ViaNova Logo" 
+         class="h-[3.5rem] md:h-[4rem] w-auto object-contain">
+</div>
+            <!-- بقية العناصر كما هي -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-emerald-800 font-medium hover:text-amber-600 transition">Home</a>
+                <a href="#services" class="text-gray-700 font-medium hover:text-amber-600 transition">Services</a>
+                <a href="#packages" class="text-gray-700 font-medium hover:text-amber-600 transition">Packages</a>
+                <a href="#about" class="text-gray-700 font-medium hover:text-amber-600 transition">About</a>
+                <a href="#contact" class="text-gray-700 font-medium hover:text-amber-600 transition">Contact</a>
+            </div>
+            
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+            <a href="#home" class="block py-2 text-emerald-800 font-medium">Home</a>
+            <a href="#services" class="block py-2 text-gray-700 font-medium">Services</a>
+            <a href="#packages" class="block py-2 text-gray-700 font-medium">Packages</a>
+            <a href="#about" class="block py-2 text-gray-700 font-medium">About</a>
+            <a href="#contact" class="block py-2 text-gray-700 font-medium">Contact</a>
+        </div>
+    </div>
+</header>
+ 
+
+    <!-- Hero Section -->
+
+    <section id="home" class="relative bg-gradient-to-r from-teal-900 to-emerald-800 text-white py-20">
+
+        <div class="absolute inset-0 opacity-20">
+
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1368&q=80')] bg-cover bg-center"></div>
+
+        </div>
+
+       
+
+        <div class="container mx-auto px-4 relative z-10">
+
+            <div class="max-w-2xl">
+
+                <h1 id="heroTitle" class="heading-font text-4xl md:text-5xl font-bold mb-6">Journey Beyond Borders with <span class="text-amber-400">ViaNova Journeys</span></h1>
+
+                <p id="heroSubtitle" class="text-lg mb-8">Your trusted partner for seamless travel solutions, connecting migrant workers and pilgrims to their destinations with care and professionalism.</p>
+
+                <div class="flex flex-wrap gap-4">
+
+                    <a href="#contact" class="bg-amber-500 hover:bg-amber-600 text-white font-medium py-3 px-6 rounded-full transition duration-300">Get Started</a>
+
+                    <a href="#packages" class="border-2 border-white hover:bg-white hover:text-emerald-800 text-white font-medium py-3 px-6 rounded-full transition duration-300">Our Packages</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+ 
+
+    <!-- Services Section -->
+
+    <section id="services" class="py-16 bg-white">
+
+        <div class="container mx-auto px-4">
+
+            <div class="text-center mb-16">
+
+                <h2 id="servicesTitle" class="heading-font text-3xl md:text-4xl font-bold text-emerald-800 mb-4 journey-line inline-block">Our Specialized Services</h2>
+
+                <p class="max-w-2xl mx-auto text-gray-600">Comprehensive travel solutions tailored to your unique needs</p>
+
+            </div>
+
+           
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Service 1 -->
+
+                <div class="bg-gray-50 p-8 rounded-xl border border-gray-100 hover:border-teal-200 transition duration-300">
+
+                    <div class="bg-teal-100 text-teal-800 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+
+                        <i class="fas fa-kaaba text-2xl"></i>
+
+                    </div>
+
+                    <h3 class="heading-font text-xl font-bold text-emerald-800 mb-3">Hajj & Umrah Packages</h3>
+
+                    <p class="text-gray-600 mb-4">Complete spiritual journey packages including visa processing, accommodation, transportation, and guided tours to holy sites.</p>
+
+                    <a href="#" class="text-amber-600 font-medium flex items-center">
+
+                        Learn more <i class="fas fa-arrow-right ml-2"></i>
+
+                    </a>
+
+                </div>
+
+               
+
+                <!-- Service 2 -->
+
+                <div class="bg-gray-50 p-8 rounded-xl border border-gray-100 hover:border-teal-200 transition duration-300">
+
+                    <div class="bg-teal-100 text-teal-800 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+
+                        <i class="fas fa-plane-departure text-2xl"></i>
+
+                    </div>
+
+                    <h3 class="heading-font text-xl font-bold text-emerald-800 mb-3">Airline Ticketing Services</h3>
+
+                    <p class="text-gray-600 mb-4">Specialized ticketing solutions for recruitment agencies, offering competitive rates and seamless booking experiences.</p>
+
+                    <a href="#" class="text-amber-600 font-medium flex items-center">
+
+                        Learn more <i class="fas fa-arrow-right ml-2"></i>
+
+                    </a>
+
+                </div>
+
+               
+
+                <!-- Service 3 -->
+
+                <div class="bg-gray-50 p-8 rounded-xl border border-gray-100 hover:border-teal-200 transition duration-300">
+
+                    <div class="bg-teal-100 text-teal-800 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+
+                        <i class="fas fa-globe-africa text-2xl"></i>
+
+                    </div>
+
+                    <h3 class="heading-font text-xl font-bold text-emerald-800 mb-3">Tourism Packages</h3>
+
+                    <p class="text-gray-600 mb-4">Discover Kenya's beauty or explore international destinations with our carefully curated tourism packages.</p>
+
+                    <a href="#" class="text-amber-600 font-medium flex items-center">
+
+                        Learn more <i class="fas fa-arrow-right ml-2"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+ 
+
+    <!-- Packages Section -->
+
+    <section id="packages" class="py-16 bg-gray-50">
+
+        <div class="container mx-auto px-4">
+
+            <div class="text-center mb-16">
+
+                <h2 id="packagesTitle" class="heading-font text-3xl md:text-4xl font-bold text-emerald-800 mb-4 journey-line inline-block">Featured Travel Packages</h2>
+
+                <p class="max-w-2xl mx-auto text-gray-600">Explore our most popular travel packages designed for your convenience</p>
+
+            </div>
+
+           
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="packagesContainer">
+
+                <!-- Package 1 - Updated with Kaaba image -->
+
+                
+
+            </div>
+
+           
+
+            <div class="text-center mt-12">
+
+                <a href="#" class="inline-flex items-center text-teal-700 hover:text-amber-600 font-medium">
+
+                    View all packages <i class="fas fa-arrow-right ml-2"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+ 
+
+    <!-- Why Choose Us Section -->
+
+    <section class="py-16 bg-gradient-to-r from-teal-800 to-emerald-700 text-white">
+
+        <div class="container mx-auto px-4">
+
+            <div class="text-center mb-16">
+
+                <h2 class="heading-font text-3xl md:text-4xl font-bold mb-4 journey-line inline-block">Why Choose ViaNova Journeys</h2>
+
+                <p class="max-w-2xl mx-auto text-teal-100">Trusted by thousands of travelers for our exceptional service and expertise</p>
+
+            </div>
+
+           
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Reason 1 -->
+
+                <div class="text-center p-6">
+
+                    <div class="bg-white bg-opacity-10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+
+                        <i class="fas fa-shield-alt text-3xl text-amber-400"></i>
+
+                    </div>
+
+                    <h3 class="heading-font text-xl font-bold mb-3">Trusted & Reliable</h3>
+
+                    <p class="text-teal-100">With years of experience in the travel industry, we've built a reputation for reliability and trustworthiness.</p>
+
+                </div>
+
+               
+
+                <!-- Reason 2 -->
+
+                <div class="text-center p-6">
+
+                    <div class="bg-white bg-opacity-10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+
+                        <i class="fas fa-headset text-3xl text-amber-400"></i>
+
+                    </div>
+
+                    <h3 class="heading-font text-xl font-bold mb-3">24/7 Support</h3>
+
+                    <p class="text-teal-100">Our dedicated support team is available round the clock to assist you throughout your journey.</p>
+
+                </div>
+
+               
+
+                <!-- Reason 3 -->
+
+                <div class="text-center p-6">
+
+                    <div class="bg-white bg-opacity-10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+
+                        <i class="fas fa-hand-holding-heart text-3xl text-amber-400"></i>
+
+                    </div>
+
+                    <h3 class="heading-font text-xl font-bold mb-3">Community Focus</h3>
+
+                    <p class="text-teal-100">We specialize in serving migrant workers and pilgrims, understanding their unique needs and challenges.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+ 
+
+    <!-- Testimonials Section -->
+
+    <section class="py-16 bg-white">
+
+        <div class="container mx-auto px-4">
+
+            <div class="text-center mb-16">
+
+                <h2 class="heading-font text-3xl md:text-4xl font-bold text-emerald-800 mb-4 journey-line inline-block">Traveler Stories</h2>
+
+                <p class="max-w-2xl mx-auto text-gray-600">Hear from our satisfied clients about their experiences with M.A.B Travels</p>
+
+            </div>
+
+           
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- Testimonial 1 -->
+
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card">
+
+                    <div class="flex items-center mb-6">
+
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Aisha Mohamed" class="w-12 h-12 rounded-full object-cover">
+
+                        <div class="ml-4">
+
+                            <h4 class="font-bold text-emerald-800">Aisha Mohamed</h4>
+
+                            <p class="text-gray-500 text-sm">Hajj Pilgrim, 2022</p>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-gray-700 italic mb-4">"M.A.B Travels made my Hajj journey seamless. From visa processing to accommodation near Haram, everything was perfectly arranged. Their guides were knowledgeable and supportive throughout."</p>
+
+                    <div class="flex text-amber-400">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+               
+
+                <!-- Testimonial 2 -->
+
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card">
+
+                    <div class="flex items-center mb-6">
+
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Kamau", class="w-12 h-12 rounded-full object-cover">
+
+                        <div class="ml-4">
+
+                            <h4 class="font-bold text-emerald-800">John Kamau</h4>
+
+                            <p class="text-gray-500 text-sm">Recruitment Agency Owner</p>
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-gray-700 italic mb-4">"As a recruitment agency, we rely on M.A.B Travels for all our international ticketing needs. Their competitive rates and reliable service have been invaluable to our operations."</p>
+
+                    <div class="flex text-amber-400">
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star"></i>
+
+                        <i class="fas fa-star-half-alt"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+ 
+
+    <!-- About Section -->
+
+    <section id="about" class="py-16 bg-gray-50">
+
+        <div class="container mx-auto px-4">
+
+            <div class="flex flex-col lg:flex-row items-center">
+
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12">
+
+                    <img src="https://images.unsplash.com/photo-1520250497590-2e4c8b1dd45a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="About M.A.B Travels" class="rounded-xl shadow-lg w-full">
+
+                </div>
+
+                <div class="lg:w-1/2">
+
+                    <h2 class="heading-font text-3xl md:text-4xl font-bold text-emerald-800 mb-6 journey-line inline-block">About ViaNova Journeys</h2>
+
+                    <p class="text-gray-600 mb-4">Founded with a vision to connect people across borders, ViaNova Journeys has grown to become a trusted name in specialized travel services for migrant workers and pilgrims.</p>
+
+                    <p class="text-gray-600 mb-6">Our team of experienced travel consultants understands the unique challenges faced by our clients, and we're committed to providing holistic solutions that go beyond just ticketing.</p>
+
+                   
+
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+
+                        <div class="flex items-start">
+
+                            <div class="bg-teal-100 text-teal-800 p-3 rounded-full mr-4">
+
+                                <i class="fas fa-globe"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h4 class="font-bold text-emerald-800 mb-1">Global Network</h4>
+
+                                <p class="text-gray-600 text-sm">Partnerships with airlines and hotels worldwide</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex items-start">
+
+                            <div class="bg-teal-100 text-teal-800 p-3 rounded-full mr-4">
+
+                                <i class="fas fa-users"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h4 class="font-bold text-emerald-800 mb-1">10,000+ Clients</h4>
+
+                                <p class="text-gray-600 text-sm">Served with personalized travel solutions</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex items-start">
+
+                            <div class="bg-teal-100 text-teal-800 p-3 rounded-full mr-4">
+
+                                <i class="fas fa-award"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h4 class="font-bold text-emerald-800 mb-1">Award Winning</h4>
+
+                                <p class="text-gray-600 text-sm">Recognized for excellence in travel services</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex items-start">
+
+                            <div class="bg-teal-100 text-teal-800 p-3 rounded-full mr-4">
+
+                                <i class="fas fa-handshake"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h4 class="font-bold text-emerald-800 mb-1">Trusted Partners</h4>
+
+                                <p class="text-gray-600 text-sm">Collaboration with recruitment agencies</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                   
+
+                    <a href="#" class="inline-flex items-center bg-amber-500 hover:bg-amber-600 text-white font-medium py-3 px-6 rounded-full transition duration-300">
+
+                        Learn More About Us <i class="fas fa-arrow-right ml-2"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+ 
+
+    <!-- Contact Section -->
+
+    <section id="contact" class="py-16 bg-white">
+
+        <div class="container mx-auto px-4">
+
+            <div class="text-center mb-16">
+
+                <h2 class="heading-font text-3xl md:text-4xl font-bold text-emerald-800 mb-4 journey-line inline-block">Get In Touch</h2>
+
+                <p class="max-w-2xl mx-auto text-gray-600">Ready to start your journey? Contact our travel experts today</p>
+
+            </div>
+
+           
+
+            <div class="flex flex-col lg:flex-row">
+
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12">
+
+                    <div class="bg-gradient-to-r from-teal-600 to-emerald-700 text-white p-8 rounded-xl">
+
+                        <h3 class="heading-font text-2xl font-bold mb-6">Contact Information</h3>
+
+                       
+
+                        <div class="space-y-6">
+
+                            <div class="flex items-start">
+
+                                <div class="bg-white bg-opacity-20 p-3 rounded-full mr-4">
+
+                                    <i class="fas fa-map-marker-alt"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h4 class="font-bold mb-1">Our Office</h4>
+
+                                    <p>123 Travel Plaza, Nairobi, Kenya</p>
+
+                                </div>
+
+                            </div>
+
+                           
+
+                            <div class="flex items-start">
+
+                                <div class="bg-white bg-opacity-20 p-3 rounded-full mr-4">
+
+                                    <i class="fas fa-phone-alt"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h4 class="font-bold mb-1">Call Us</h4>
+
+                                    <p>+254 700 123 456</p>
+
+                                    <p>+254 720 987 654</p>
+
+                                </div>
+
+                            </div>
+
+                           
+
+                            <div class="flex items-start">
+
+                                <div class="bg-white bg-opacity-20 p-3 rounded-full mr-4">
+
+                                    <i class="fas fa-envelope"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h4 class="font-bold mb-1">Email Us</h4>
+
+                                    <p>info@vianovajourneys.com</p>
+
+                                    <p>bookings@vianovajourneys.com</p>
+
+                                </div>
+
+                            </div>
+
+                           
+
+                            <div class="flex items-start">
+
+                                <div class="bg-white bg-opacity-20 p-3 rounded-full mr-4">
+
+                                    <i class="fas fa-clock"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h4 class="font-bold mb-1">Working Hours</h4>
+
+                                    <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+
+                                    <p>Saturday: 9:00 AM - 4:00 PM</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                       
+
+                        <div class="mt-8">
+
+                            <h4 class="font-bold mb-4">Follow Us</h4>
+
+                            <div class="flex space-x-4">
+
+                                <a href="#" class="bg-white bg-opacity-20 hover:bg-opacity-30 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+
+                                    <i class="fab fa-facebook-f"></i>
+
+                                </a>
+
+                                <a href="#" class="bg-white bg-opacity-20 hover:bg-opacity-30 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+
+                                    <i class="fab fa-twitter"></i>
+
+                                </a>
+
+                                <a href="#" class="bg-white bg-opacity-20 hover:bg-opacity-30 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+
+                                    <i class="fab fa-instagram"></i>
+
+                                </a>
+
+                                <a href="#" class="bg-white bg-opacity-20 hover:bg-opacity-30 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+
+                                    <i class="fab fa-linkedin-in"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+               
+
+                <div class="lg:w-1/2">
+
+                    <div class="bg-gray-50 p-8 rounded-xl">
+
+                        <h3 class="heading-font text-2xl font-bold text-emerald-800 mb-6">Send Us a Message</h3>
+
+                       
+
+                        <form>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+                                <div>
+
+                                    <label for="name" class="block text-gray-700 font-medium mb-2">Your Name</label>
+
+                                    <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+
+                                </div>
+
+                                <div>
+
+                                    <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+
+                                    <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+
+                                </div>
+
+                            </div>
+
+                           
+
+                            <div class="mb-6">
+
+                                <label for="subject" class="block text-gray-700 font-medium mb-2">Subject</label>
+
+                                <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+
+                            </div>
+
+                           
+
+                            <div class="mb-6">
+
+                                <label for="message" class="block text-gray-700 font-medium mb-2">Your Message</label>
+
+                                <textarea id="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+
+                            </div>
+
+                           
+
+                            <button type="submit" class="w-full bg-teal-600 hover:bg-teal-7,00 text-white font-medium py-3 px-6 rounded-lg transition duration-300">
+
+                                Send Message
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+ 
+
+    <!-- Newsletter Section -->
+
+    <section class="py-12 bg-gradient-to-r from-teal-700 to-emerald-600 text-white">
+
+        <div class="container mx-auto px-4">
+
+            <div class="max-w-4xl mx-auto text-center">
+
+                <h3 class="heading-font text-2xl md:text-3xl font-bold mb-4">Stay Updated With Our Travel Deals</h3>
+
+                <p class="max-w-2xl mx-auto mb-6 text-teal-100">Subscribe to our newsletter and be the first to know about exclusive offers, new packages, and travel tips.</p>
+
+               
+
+                <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+
+                    <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400 text-gray-800">
+
+                    <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white font-medium py-3 px-6 rounded-lg transition duration-300 whitespace-nowrap">
+
+                        Subscribe
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+ 
+
+    <!-- Footer -->
+
+    <footer class="bg-emerald-900 text-white pt-12 pb-6">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+            <!-- العمود الأول: الشعار الكبير مع الجملة -->
+            <div>
+                <div class="flex justify-center md:justify-start h-20 overflow-hidden">
+    <img src="design__1_.png" 
+         alt="ViaNova Logo" 
+         class="w-auto h-[90%] object-contain object-center">
+         <!-- تم تغيير h-full إلى h-[90%] -->
+</div>
+                <p class="text-teal-100 mb-4 text-center md:text-left">
+                    Your trusted partner for seamless travel solutions, connecting people across borders with care and professionalism.
+                </p>
+                <div class="flex space-x-4 justify-center md:justify-start">
+                    <!-- أيقونات السوشيال ميديا -->
+                    <a href="#" class="bg-emerald-800 hover:bg-amber-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="bg-emerald-800 hover:bg-amber-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="bg-emerald-800 hover:bg-amber-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="bg-emerald-800 hover:bg-amber-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- الأعمدة الأخرى (تبقى كما هي) -->
+            <div>
+                <h4 class="heading-font text-lg font-bold mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="#home" class="text-teal-100 hover:text-amber-400 transition duration-300">Home</a></li>
+                    <li><a href="#services" class="text-teal-100 hover:text-amber-400 transition duration-300">Services</a></li>
+                    <li><a href="#packages" class="text-teal-100 hover:text-amber-400 transition duration-300">Packages</a></li>
+                    <li><a href="#about" class="text-teal-100 hover:text-amber-400 transition duration-300">About Us</a></li>
+                    <li><a href="#contact" class="text-teal-100 hover:text-amber-400 transition duration-300">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="heading-font text-lg font-bold mb-4">Our Services</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-teal-100 hover:text-amber-400 transition duration-300">Hajj & Umrah Packages</a></li>
+                    <li><a href="#" class="text-teal-100 hover:text-amber-400 transition duration-300">Airline Ticketing</a></li>
+                    <li><a href="#" class="text-teal-100 hover:text-amber-400 transition duration-300">Kenyan Tourism</a></li>
+                    <li><a href="#" class="text-teal-100 hover:text-amber-400 transition duration-300">International Travel</a></li>
+                    <li><a href="#" class="text-teal-100 hover:text-amber-400 transition duration-300">Visa Processing</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="heading-font text-lg font-bold mb-4">Contact Info</h4>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i class="fas fa-map-marker-alt text-amber-400 mt-1 mr-3"></i>
+                        <span class="text-teal-100">123 Travel Plaza, Nairobi, Kenya</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-phone-alt text-amber-400 mt-1 mr-3"></i>
+                        <span class="text-teal-100">+254 700 123 456</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-envelope text-amber-400 mt-1 mr-3"></i>
+                        <span class="text-teal-100">info@vianovajourneys.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- حقوق النشر -->
+        <div class="pt-6 border-t border-emerald-800">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="text-teal-100 text-sm mb-4 md:mb-0">© 2023 ViaNova Journeys. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-teal-100 hover:text-amber-400 text-sm transition duration-300">Privacy Policy</a>
+                    <a href="#" class="text-teal-100 hover:text-amber-400 text-sm transition duration-300">Terms of Service</a>
+                    <a href="#" class="text-teal-100 hover:text-amber-400 text-sm transition duration-300">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+ 
+
+    <script>
+
+        // Mobile menu toggle
+
+        const menuBtn = document.getElementById('menu-btn');
+
+        const mobileMenu = document.getElementById('mobile-menu');
+
+       
+
+        menuBtn.addEventListener('click', () => {
+
+            mobileMenu.classList.toggle('hidden');
+
+        });
+
+       
+
+        // Smooth scrolling for anchor links
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+            anchor.addEventListener('click', function (e) {
+
+                e.preventDefault();
+
+               
+
+                const targetId = this.getAttribute('href');
+
+                const targetElement = document.querySelector(targetId);
+
+               
+
+                if (targetElement) {
+
+                    window.scrollTo({
+
+                        top: targetElement.offsetTop - 80,
+
+                        behavior: 'smooth'
+
+                    });
+
+                   
+
+                    // Close mobile menu if open
+
+                    if (!mobileMenu.classList.contains('hidden')) {
+
+                        mobileMenu.classList.add('hidden');
+
+                    }
+
+                }
+
+            });
+
+        });
+
+       
+
+        // Add shadow to header on scroll
+
+        window.addEventListener('scroll', () => {
+
+            const header = document.querySelector('header');
+
+            if (window.scrollY > 50) {
+
+                header.classList.add('shadow-lg');
+
+            } else {
+
+                header.classList.remove('shadow-lg');
+
+            }
+
+        });
+
+ 
+
+        // Admin Panel Functionality
+
+        const adminToggle = document.getElementById('adminToggle');
+
+        const adminPanel = document.getElementById('adminPanel');
+
+       
+
+        adminToggle.addEventListener('click', () => {
+
+            adminPanel.classList.toggle('show');
+
+        });
+
+ 
+
+        // Tab switching in admin panel
+
+        const tabs = document.querySelectorAll('.admin-tab');
+
+        const tabContents = document.querySelectorAll('.admin-tab-content');
+
+       
+
+        tabs.forEach(tab => {
+
+            tab.addEventListener('click', () => {
+
+                // Remove active class from all tabs and contents
+
+                tabs.forEach(t => t.classList.remove('active'));
+
+                tabContents.forEach(c => c.classList.remove('active'));
+
+               
+
+                // Add active class to clicked tab and corresponding content
+
+                tab.classList.add('active');
+
+                const tabId = tab.getAttribute('data-tab');
+
+                document.getElementById(tabId + 'Tab').classList.add('active');
+
+            });
+
+        });
+
+ 
+
+        // Content editing functionality
+
+        const editSection = document.getElementById('editSection');
+
+        const editContent = document.getElementById('editContent');
+
+        const saveContentBtn = document.getElementById('saveContent');
+
+        const cancelEditBtn = document.getElementById('cancelEdit');
+
+       
+
+        // Map of section IDs to their corresponding elements
+
+        const sectionMap = {
+
+            'heroTitle': document.getElementById('heroTitle'),
+
+            'heroSubtitle': document.getElementById('heroSubtitle'),
+
+            'servicesTitle': document.getElementById('servicesTitle'),
+
+            'packagesTitle': document.getElementById('packagesTitle')
+
+        };
+
+       
+
+        // When section changes, load its current content
+
+        editSection.addEventListener('change', () => {
+
+            const selectedSection = editSection.value;
+
+            editContent.value = sectionMap[selectedSection].textContent;
+
+        });
+
+       
+
+        // Save content changes
+
+        saveContentBtn.addEventListener('click', () => {
+
+            const selectedSection = editSection.value;
+
+            sectionMap[selectedSection].textContent = editContent.value;
+
+            adminPanel.classList.remove('show');
+
+        });
+
+       
+
+        // Cancel editing
+
+        cancelEditBtn.addEventListener('click', () => {
+
+            adminPanel.classList.remove('show');
+
+        });
+
+ 
+
+        // Package adding functionality
+
+        const addPackageBtn = document.getElementById('addPackageBtn');
+
+        const cancelPackageBtn = document.getElementById('cancelPackage');
+
+        const packagesContainer = document.getElementById('packagesContainer');
+
+       
+
+        addPackageBtn.addEventListener('click', () => {
+
+            const title = document.getElementById('packageTitle').value;
+
+            const type = document.getElementById('packageType').value;
+
+            const duration = document.getElementById('packageDuration').value;
+
+            const price = document.getElementById('packagePrice').value;
+
+            const description = document.getElementById('packageDescription').value;
+
+           
+
+            if (title && type && duration && price && description) {
+
+                const packageHtml = `
+
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md package-card transition duration-300">
+
+                        <div class="relative">
+
+                            <img src="https://images.unsplash.com/photo-1520250497590-2e4c8b1dd45a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="${title}" class="w-full h-48 object-cover">
+
+                        </div>
+
+                        <div class="p-6">
+
+                            <div class="flex justify-between items-start mb-4">
+
+                                <h3 class="heading-font text-xl font-bold text-emerald-800">${title}</h3>
+
+                                <div class="bg-teal-100 text-teal-800 text-sm font-medium px-3 py-1 rounded-full">${duration}</div>
+
+                            </div>
+
+                            <p class="text-gray-600 mb-4">${description}</p>
+
+                            <div class="flex justify-between items-center mb-4">
+
+                                <div>
+
+                                    <span class="text-amber-600 font-bold text-xl">${price}</span>
+
+                                    <span class="text-gray-500 text-sm ml-1">/person</span>
+
+                                </div>
+
+                                <div class="flex text-amber-400">
+
+                                    <i class="fas fa-star"></i>
+
+                                    <i class="fas fa-star"></i>
+
+                                    <i class="fas fa-star"></i>
+
+                                    <i class="fas fa-star"></i>
+
+                                    <i class="far fa-star"></i>
+
+                                </div>
+
+                            </div>
+
+                            <a href="#" class="block w-full bg-teal-600 hover:bg-teal-700 text-white text-center font-medium py-2 px-4 rounded-lg transition duration-300">
+
+                                Book Now
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+                
+
+                packagesContainer.insertAdjacentHTML('beforeend', packageHtml);
+
+               
+
+                // Reset form
+
+                document.getElementById('packageTitle').value = '';
+
+                document.getElementById('packageDuration').value = '';
+
+                document.getElementById('packagePrice').value = '';
+
+                document.getElementById('packageDescription').value = '';
+
+               
+
+                adminPanel.classList.remove('show');
+
+            } else {
+
+                alert('Please fill in all fields');
+
+            }
+
+        });
+
+       
+
+        cancelPackageBtn.addEventListener('click', () => {
+
+            adminPanel.classList.remove('show');
+
+        });
+
+    </script>
+    [⚠️ Suspicious Content] <script>
+  // سكريبت جلب الباكدچات من الـ API:
+  const apiURL = 'http://127.0.0.1:5000/packages';
+
+  fetch(apiURL)
+    .then(res => res.json())
+    .then(data => {
+      const container = document.getElementById('packagesContainer');
+      container.innerHTML = '';
+      data.forEach(pkg => {
+        container.innerHTML += `
+          <div class="bg-white rounded-xl overflow-hidden shadow-md package-card transition duration-300">
+            <div class="relative">
+              <img src="${pkg.image}" alt="${pkg.title}" class="w-full h-48 object-cover">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="heading-font text-xl font-bold text-emerald-800">${pkg.title}</h3>
+                <div class="bg-teal-100 text-teal-800 text-sm font-medium px-3 py-1 rounded-full">${pkg.duration}</div>
+              </div>
+              <p class="text-gray-600 mb-4">${pkg.description}</p>
+              <div class="flex justify-between items-center mb-4">
+                <div>
+                  <span class="text-amber-600 font-bold text-xl">${pkg.price}</span>
+                  <span class="text-gray-500 text-sm ml-1">/person</span>
+                </div>
+                <div class="flex text-amber-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="far fa-star"></i>
+                </div>
+              </div>
+              <a href="#" class="block w-full bg-teal-600 hover:bg-teal-700 text-white text-center font-medium py-2 px-4 rounded-lg transition duration-300">
+                Book Now
+              </a>
+            </div>
+          </div>`;
+      });
+    })
+    .catch(err => {
+      console.error('Error loading packages:', err);
+      document.getElementById('packagesContainer').innerHTML = '<p class="text-red-500">Failed to load packages. Make sure the API server is running.</p>';
+    });
+</script>
+
+</body>
+
+</html>
